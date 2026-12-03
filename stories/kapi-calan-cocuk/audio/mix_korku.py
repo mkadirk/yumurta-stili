@@ -26,6 +26,7 @@ def band(x, lo, hi):
     m = 1 / (1 + (lo / np.maximum(f, 1)) ** 4) / (1 + (f / hi) ** 4); return np.fft.irfft(X * m, len(x))
 def env_ad(n, a, d):
     t = np.arange(n) / SR; return np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / max(d, 1e-4))
+def fit(x, n): return x[:n] if len(x) >= n else np.pad(x, (0, n - len(x)))
 def put(buf, t, x, g=1.0):
     i = int(t * SR); j = min(len(buf), i + len(x))
     if 0 <= i < len(buf) and j > i: buf[i:j] += x[:j - i] * g
@@ -58,7 +59,7 @@ def knock(dry=False):
     x += band(rng.standard_normal(n), 300, 2500) * env_ad(n, .0003, .012) * .9                    # the knuckle
     return x
 def heart(bpm, d):
-    out = np.zeros(int(d * SR)); beat = 60 / bpm
+    out = np.zeros(int(round(d * SR))); beat = 60 / bpm
     for k in range(int(d / beat)):
         for dt, f, a in [(0, 52, 1.0), (.17, 44, .7)]:
             n = int(.25 * SR); t = tt(n); put(out, k * beat + dt, np.sin(2 * np.pi * f * t) * env_ad(n, .004, .07) * a)
@@ -137,7 +138,7 @@ for c in C:
         if c.get('dry'): put(sfx, t0, knock(True), 1.0 * g); put(wet, t0, knock(True), .5 * g)
         else: put(wet, t0, knock(), 1.0 * g)
     elif ty == 'heart':
-        put(sfx, t0, heart(c.get('bpm', 100), d) * fades(n, .8, .3), .9)
+        put(sfx, t0, fit(heart(c.get("bpm", 100), d), n) * fades(n, .8, .3), .9)
     elif ty == 'sting':
         x, lead = sting(); put(music, t0 - lead, x, .55 * g)
     elif ty == 'creep':                       # something drags closer: a rising filtered scrape and a sliding cluster
