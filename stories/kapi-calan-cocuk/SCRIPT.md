@@ -1,6 +1,6 @@
 # Her Gece Kapısı Çalan Çocuk: metin, sesler, sahneler
 
-Kurgu bir korku hikâyesi; doğrulanacak bir olgu yok. 1080×1920, 30 fps, 70,4 sn.
+Kurgu bir korku hikâyesi; doğrulanacak bir olgu yok. 1080×1920, 30 fps, 70 sn.
 
 ## Metin ve konuşmacılar (`voice/lines.json`)
 
@@ -33,29 +33,26 @@ Altyazı renkleri: anlatıcı beyaz, anne krem, çocuk açık mavi, kapının ar
 
 ## Seslendirme
 
-`tools/seslendir.py` ile [EMA Lightning](https://huggingface.co/canberkkkkkk/ema-lightning) kullanılarak üretildi. EMA Lightning Türkçe bir TTS modeli, Apache-2.0 lisanslı (ticari kullanım ve YouTube geliri serbest), GPU'suz da çalışıyor. Her kelimenin zamanını kendisi veriyor, bu yüzden Whisper gerekmiyor.
+`tools/seslendir.py` ile ElevenLabs (`eleven_multilingual_v2`) kullanılarak üretildi. Kelime saatleri API'nin harf zaman damgalarından geliyor.
 
-Modelde tek bir kadın sesi var. Karakterler bu sesten ffmpeg ile türetiliyor:
+| Konuşan | Ses (ElevenLabs kütüphanesi) | Not |
+|---|---|---|
+| Anlatıcı | Ozan Karaca (`5nr6ATQepuidiLb6OT3B`) | Sakin, sıcak yetişkin erkek |
+| Anne | Gözde Arıkan (`aEJD8mYP0nuof1XHShVY`) | |
+| Anne (fısıltı) | Gözde Arıkan | Daha yavaş, daha alçak |
+| Çocuk | Teddy Twinkle (`XjGYkUkzth8BPs29fmcV`) | |
+| Kapının arkasındaki ses | Annenin ya da çocuğun sesi | Boğuk, yankılı, altında alçak tonlu ikinci bir kopya |
 
-| Konuşan | Ayar |
-|---|---|
-| Anlatıcı | `formant .8`, `pitch .55` (derin, olgun bir ses), yavaş (`speed .84`), oda yankısı |
-| Anne | Sesin kendisi |
-| Anne (fısıltı) | Daha yavaş ve alçak |
-| Çocuk | `formant 1.2`, `pitch 1.32` |
-| Kapının arkasındaki ses | Annenin ya da çocuğun sesi; boğuk (alçak geçiren filtre), yankılı, altında alçak tonlu ikinci bir kopya |
+**Lisans:** Ticari kullanım (YouTube geliri) için ElevenLabs'te ücretli bir plan gerekir. Ücretsiz plan hem ticari kullanıma izin vermez hem de kütüphane seslerini API'den kullandırmaz.
 
-`formant`, sesin tınısını ve perdesini birlikte kaydırır (`asetrate`). `pitch` toplam perde oranıdır; kalanını `rubberband` tınıyı koruyarak kaydırır.
+Anahtar `xi-api-key` başlığıyla gönderilir: `ELEVENLABS_API_KEY` ortam değişkenini ayarlayın. Anahtarın Text to Speech ve Voices → Read izinleri açık olmalı.
 
-Kurulum:
+`seslendir.py` başka arka uçları da destekliyor:
+- **EMA Lightning** (`"engine": "ema"`): Apache-2.0, ücretsiz, tek bir kadın sesi.
+- **MBROLA:** Çevrimdışı, robotik.
+- **XTTS-v2** (`"engine": "xtts"`): Lisansı (CPML) ticari kullanıma izin vermiyor.
 
-```bash
-pip install ema-lightning
-```
-
-Model huggingface.co'dan indirilir. Ağ kısıtlıysa `huggingface.co`, `us.aws.cdn.hf.co` ve `cas-server.xethub.hf.co` adreslerine izin verin; gerekirse `HF_HUB_DISABLE_XET=1` ayarlayın.
-
-`seslendir.py` hâlâ çevrimdışı MBROLA'yı (`"v": "mb-tr1"`) ve XTTS-v2'yi (`"engine": "xtts"`) de destekliyor. Uyarı: XTTS-v2'nin lisansı (CPML) ticari kullanıma izin vermiyor.
+Önceki sürümlerin videoları `out/mbrola/` ve `out/ema/` altında.
 
 ## Setler ve ışık
 
@@ -78,7 +75,7 @@ Kararmadan sonra müzik kesiliyor, yalnızca üç vuruş kalıyor.
 ## Üretim
 
 ```bash
-HF_HUB_DISABLE_XET=1 python tools/seslendir.py stories/kapi-calan-cocuk/voice/lines.json stories/kapi-calan-cocuk/voice/voice.wav stories/kapi-calan-cocuk/voice/words.json
+python tools/seslendir.py stories/kapi-calan-cocuk/voice/lines.json stories/kapi-calan-cocuk/voice/voice.wav stories/kapi-calan-cocuk/voice/words.json
 python tools/zarf.py stories/kapi-calan-cocuk/voice/voice.wav stories/kapi-calan-cocuk/voice/env.json
 cd engine
 node faces.mjs kapi-calan-cocuk --zoom

@@ -2,696 +2,696 @@
  "words": [
   {
    "word": "Küçük",
-   "start": 0.25,
-   "end": 0.61,
+   "start": 0.32,
+   "end": 0.587,
    "spk": "N",
    "line": 0
   },
   {
    "word": "çocuk,",
-   "start": 0.61,
-   "end": 1.17,
+   "start": 0.633,
+   "end": 1.016,
    "spk": "N",
    "line": 0
   },
   {
    "word": "annesiyle",
-   "start": 1.17,
-   "end": 1.81,
+   "start": 1.156,
+   "end": 1.701,
    "spk": "N",
    "line": 0
   },
   {
    "word": "birlikte",
-   "start": 1.81,
-   "end": 2.41,
+   "start": 1.759,
+   "end": 2.131,
    "spk": "N",
    "line": 0
   },
   {
    "word": "eski",
-   "start": 2.41,
-   "end": 2.73,
+   "start": 2.2,
+   "end": 2.433,
    "spk": "N",
    "line": 0
   },
   {
    "word": "bir",
-   "start": 2.73,
-   "end": 2.93,
+   "start": 2.479,
+   "end": 2.607,
    "spk": "N",
    "line": 0
   },
   {
    "word": "evde",
-   "start": 2.93,
-   "end": 3.25,
+   "start": 2.653,
+   "end": 2.839,
    "spk": "N",
    "line": 0
   },
   {
    "word": "yaşıyordu.",
-   "start": 3.25,
-   "end": 4.01,
+   "start": 2.885,
+   "end": 3.559,
    "spk": "N",
    "line": 0
   },
   {
    "word": "Ancak",
-   "start": 4.405,
-   "end": 4.885,
+   "start": 4.06,
+   "end": 4.362,
    "spk": "N",
    "line": 1
   },
   {
    "word": "annesinin",
-   "start": 4.885,
-   "end": 5.565,
+   "start": 4.431,
+   "end": 4.861,
    "spk": "N",
    "line": 1
   },
   {
    "word": "ona",
-   "start": 5.565,
-   "end": 5.805,
+   "start": 4.93,
+   "end": 5.093,
    "spk": "N",
    "line": 1
   },
   {
    "word": "her",
-   "start": 5.805,
-   "end": 6.085,
+   "start": 5.163,
+   "end": 5.29,
    "spk": "N",
    "line": 1
   },
   {
    "word": "gece",
-   "start": 6.085,
-   "end": 6.405,
+   "start": 5.36,
+   "end": 5.557,
    "spk": "N",
    "line": 1
   },
   {
    "word": "söylediği,",
-   "start": 6.405,
-   "end": 7.245,
+   "start": 5.604,
+   "end": 6.3,
    "spk": "N",
    "line": 1
   },
   {
    "word": "çok",
-   "start": 7.245,
-   "end": 7.525,
+   "start": 6.37,
+   "end": 6.579,
    "spk": "N",
    "line": 1
   },
   {
    "word": "önemli",
-   "start": 7.525,
-   "end": 7.965,
+   "start": 6.637,
+   "end": 6.904,
    "spk": "N",
    "line": 1
   },
   {
    "word": "bir",
-   "start": 7.965,
-   "end": 8.125,
+   "start": 6.951,
+   "end": 7.032,
    "spk": "N",
    "line": 1
   },
   {
    "word": "kural",
-   "start": 8.125,
-   "end": 8.525,
+   "start": 7.055,
+   "end": 7.31,
    "spk": "N",
    "line": 1
   },
   {
    "word": "vardı.",
-   "start": 8.525,
-   "end": 9.085,
+   "start": 7.369,
+   "end": 7.81,
    "spk": "N",
    "line": 1
   },
   {
    "word": "Oğlum,",
-   "start": 9.831,
-   "end": 10.271,
+   "start": 8.684,
+   "end": 9.021,
    "spk": "A",
    "line": 2
   },
   {
    "word": "gece",
-   "start": 10.271,
-   "end": 10.551,
+   "start": 9.044,
+   "end": 9.242,
    "spk": "A",
    "line": 2
   },
   {
    "word": "saat",
-   "start": 10.551,
-   "end": 10.871,
+   "start": 9.311,
+   "end": 9.532,
    "spk": "A",
    "line": 2
   },
   {
    "word": "üçte",
-   "start": 10.871,
-   "end": 11.191,
+   "start": 9.602,
+   "end": 9.822,
    "spk": "A",
    "line": 2
   },
   {
    "word": "kapı",
-   "start": 11.191,
-   "end": 11.431,
+   "start": 9.88,
+   "end": 10.078,
    "spk": "A",
    "line": 2
   },
   {
    "word": "çalarsa,",
-   "start": 11.431,
-   "end": 12.191,
+   "start": 10.112,
+   "end": 10.623,
    "spk": "A",
    "line": 2
   },
   {
    "word": "sakın",
-   "start": 12.191,
-   "end": 12.511,
+   "start": 10.67,
+   "end": 10.948,
    "spk": "A",
    "line": 2
   },
   {
    "word": "açma.",
-   "start": 12.511,
-   "end": 12.951,
+   "start": 11.006,
+   "end": 11.448,
    "spk": "A",
    "line": 2
   },
   {
    "word": "Neden",
-   "start": 13.436,
-   "end": 13.796,
+   "start": 12.118,
+   "end": 12.42,
    "spk": "C",
    "line": 3
   },
   {
    "word": "anne?",
-   "start": 13.796,
-   "end": 14.236,
+   "start": 12.501,
+   "end": 12.919,
    "spk": "C",
    "line": 3
   },
   {
    "word": "Sadece",
-   "start": 14.812,
-   "end": 15.292,
+   "start": 13.665,
+   "end": 14.107,
    "spk": "A",
    "line": 4
   },
   {
    "word": "söz",
-   "start": 15.292,
-   "end": 15.572,
+   "start": 14.165,
+   "end": 14.42,
    "spk": "A",
    "line": 4
   },
   {
    "word": "ver.",
-   "start": 15.572,
-   "end": 15.932,
+   "start": 14.49,
+   "end": 14.896,
    "spk": "A",
    "line": 4
   },
   {
    "word": "O",
-   "start": 17.667,
-   "end": 17.787,
+   "start": 16.78,
+   "end": 16.826,
    "spk": "N",
    "line": 5
   },
   {
    "word": "gece,",
-   "start": 17.787,
-   "end": 18.387,
+   "start": 16.908,
+   "end": 17.337,
    "spk": "N",
    "line": 5
   },
   {
    "word": "saat",
-   "start": 18.387,
-   "end": 18.787,
+   "start": 17.5,
+   "end": 17.848,
    "spk": "N",
    "line": 5
   },
   {
    "word": "tam",
-   "start": 18.787,
-   "end": 19.027,
+   "start": 17.883,
+   "end": 18.045,
    "spk": "N",
    "line": 5
   },
   {
    "word": "üçte,",
-   "start": 19.027,
-   "end": 19.587,
+   "start": 18.127,
+   "end": 18.579,
    "spk": "N",
    "line": 5
   },
   {
    "word": "çocuk",
-   "start": 19.587,
-   "end": 19.947,
+   "start": 18.661,
+   "end": 18.997,
    "spk": "N",
    "line": 5
   },
   {
    "word": "yatağında",
-   "start": 19.947,
-   "end": 20.507,
+   "start": 19.055,
+   "end": 19.485,
    "spk": "N",
    "line": 5
   },
   {
    "word": "uyandı.",
-   "start": 20.507,
-   "end": 21.107,
+   "start": 19.52,
+   "end": 20.054,
    "spk": "N",
    "line": 5
   },
   {
    "word": "Ev",
-   "start": 21.652,
-   "end": 21.852,
+   "start": 20.717,
+   "end": 20.821,
    "spk": "N",
    "line": 6
   },
   {
    "word": "zifiri",
-   "start": 21.852,
-   "end": 22.292,
+   "start": 20.879,
+   "end": 21.193,
    "spk": "N",
    "line": 6
   },
   {
    "word": "karanlıktı.",
-   "start": 22.292,
-   "end": 23.172,
+   "start": 21.228,
+   "end": 21.878,
    "spk": "N",
    "line": 6
   },
   {
    "word": "Çocuk",
-   "start": 26.217,
-   "end": 26.577,
+   "start": 25.098,
+   "end": 25.423,
    "spk": "N",
    "line": 7
   },
   {
    "word": "korkuyla",
-   "start": 26.577,
-   "end": 27.177,
+   "start": 25.458,
+   "end": 25.887,
    "spk": "N",
    "line": 7
   },
   {
    "word": "yataktan",
-   "start": 27.177,
-   "end": 27.817,
+   "start": 25.934,
+   "end": 26.375,
    "spk": "N",
    "line": 7
   },
   {
    "word": "kalktı.",
-   "start": 27.817,
-   "end": 28.417,
+   "start": 26.444,
+   "end": 26.944,
    "spk": "N",
    "line": 7
   },
   {
    "word": "Oğlum,",
-   "start": 30.461,
-   "end": 30.941,
+   "start": 29.06,
+   "end": 29.42,
    "spk": "K",
    "line": 8
   },
   {
    "word": "kapıyı",
-   "start": 30.941,
-   "end": 31.421,
+   "start": 29.455,
+   "end": 29.873,
    "spk": "K",
    "line": 8
   },
   {
    "word": "aç.",
-   "start": 31.421,
-   "end": 31.941,
+   "start": 29.919,
+   "end": 30.221,
    "spk": "K",
    "line": 8
   },
   {
    "word": "Ben",
-   "start": 31.941,
-   "end": 32.181,
+   "start": 30.244,
+   "end": 30.453,
    "spk": "K",
    "line": 8
   },
   {
    "word": "geldim.",
-   "start": 32.181,
-   "end": 32.741,
+   "start": 30.523,
+   "end": 31.057,
    "spk": "K",
    "line": 8
   },
   {
    "word": "Çocuk",
-   "start": 33.871,
-   "end": 34.271,
+   "start": 32.407,
+   "end": 32.697,
    "spk": "N",
    "line": 9
   },
   {
    "word": "arkasına",
-   "start": 34.271,
-   "end": 34.871,
+   "start": 32.755,
+   "end": 33.15,
    "spk": "N",
    "line": 9
   },
   {
    "word": "döndü.",
-   "start": 34.871,
-   "end": 35.431,
+   "start": 33.196,
+   "end": 33.602,
    "spk": "N",
    "line": 9
   },
   {
    "word": "Annesi,",
-   "start": 35.875,
-   "end": 36.595,
+   "start": 34.176,
+   "end": 34.792,
    "spk": "N",
    "line": 10
   },
   {
    "word": "kendi",
-   "start": 36.595,
-   "end": 36.995,
+   "start": 34.873,
+   "end": 35.163,
    "spk": "N",
    "line": 10
   },
   {
    "word": "yatağında",
-   "start": 36.995,
-   "end": 37.595,
+   "start": 35.198,
+   "end": 35.616,
    "spk": "N",
    "line": 10
   },
   {
    "word": "uyuyordu.",
-   "start": 37.595,
-   "end": 38.275,
+   "start": 35.674,
+   "end": 36.313,
    "spk": "N",
    "line": 10
   },
   {
    "word": "Peki",
-   "start": 38.923,
-   "end": 39.283,
+   "start": 37.133,
+   "end": 37.33,
    "spk": "N",
    "line": 11
   },
   {
    "word": "kapıdaki",
-   "start": 39.283,
-   "end": 39.923,
+   "start": 37.388,
+   "end": 37.783,
    "spk": "N",
    "line": 11
   },
   {
    "word": "kimdi?",
-   "start": 39.923,
-   "end": 40.483,
+   "start": 37.829,
+   "end": 38.259,
    "spk": "N",
    "line": 11
   },
   {
    "word": "Oğlum,",
-   "start": 43.131,
-   "end": 43.691,
+   "start": 41.044,
+   "end": 41.462,
    "spk": "K",
    "line": 12
   },
   {
    "word": "ne",
-   "start": 43.691,
-   "end": 43.851,
+   "start": 41.485,
+   "end": 41.555,
    "spk": "K",
    "line": 12
   },
   {
    "word": "olur",
-   "start": 43.851,
-   "end": 44.131,
+   "start": 41.601,
+   "end": 41.845,
    "spk": "K",
    "line": 12
   },
   {
    "word": "kapıyı",
-   "start": 44.131,
-   "end": 44.611,
+   "start": 41.915,
+   "end": 42.309,
    "spk": "K",
    "line": 12
   },
   {
    "word": "aç.",
-   "start": 44.611,
-   "end": 45.131,
+   "start": 42.379,
+   "end": 42.971,
    "spk": "K",
    "line": 12
   },
   {
    "word": "Dışarıda",
-   "start": 45.131,
-   "end": 45.651,
+   "start": 43.644,
+   "end": 44.179,
    "spk": "K",
    "line": 12
   },
   {
    "word": "çok",
-   "start": 45.651,
-   "end": 45.891,
+   "start": 44.248,
+   "end": 44.492,
    "spk": "K",
    "line": 12
   },
   {
    "word": "üşüyorum.",
-   "start": 45.891,
-   "end": 46.491,
+   "start": 44.573,
+   "end": 45.281,
    "spk": "K",
    "line": 12
   },
   {
    "word": "Çocuk",
-   "start": 47.521,
-   "end": 47.921,
+   "start": 46.531,
+   "end": 46.856,
    "spk": "N",
    "line": 13
   },
   {
    "word": "yavaşça",
-   "start": 47.921,
-   "end": 48.481,
+   "start": 46.925,
+   "end": 47.309,
    "spk": "N",
    "line": 13
   },
   {
    "word": "annesinin",
-   "start": 48.481,
-   "end": 49.081,
+   "start": 47.343,
+   "end": 47.761,
    "spk": "N",
    "line": 13
   },
   {
    "word": "yanına",
-   "start": 49.081,
-   "end": 49.481,
+   "start": 47.808,
+   "end": 48.075,
    "spk": "N",
    "line": 13
   },
   {
    "word": "gitti",
-   "start": 49.481,
-   "end": 50.001,
+   "start": 48.121,
+   "end": 48.4,
    "spk": "N",
    "line": 13
   },
   {
    "word": "ve",
-   "start": 50.001,
-   "end": 50.201,
+   "start": 48.435,
+   "end": 48.539,
    "spk": "N",
    "line": 13
   },
   {
    "word": "onu",
-   "start": 50.201,
-   "end": 50.441,
+   "start": 48.609,
+   "end": 48.806,
    "spk": "N",
    "line": 13
   },
   {
    "word": "uyandırdı.",
-   "start": 50.441,
-   "end": 51.281,
+   "start": 48.841,
+   "end": 49.514,
    "spk": "N",
    "line": 13
   },
   {
    "word": "Ben",
-   "start": 53.028,
-   "end": 53.268,
+   "start": 51.458,
+   "end": 51.737,
    "spk": "AF",
    "line": 14
   },
   {
    "word": "sana,",
-   "start": 53.268,
-   "end": 53.748,
+   "start": 51.83,
+   "end": 52.387,
    "spk": "AF",
    "line": 14
   },
   {
    "word": "kapıyı",
-   "start": 53.748,
-   "end": 54.148,
+   "start": 52.457,
+   "end": 52.852,
    "spk": "AF",
    "line": 14
   },
   {
    "word": "açma",
-   "start": 54.148,
-   "end": 54.508,
+   "start": 52.886,
+   "end": 53.328,
    "spk": "AF",
    "line": 14
   },
   {
    "word": "demedim…",
-   "start": 54.508,
-   "end": 55.348,
+   "start": 53.374,
+   "end": 54.082,
    "spk": "AF",
    "line": 14
   },
   {
    "word": "Ama",
-   "start": 55.978,
-   "end": 56.258,
+   "start": 54.867,
+   "end": 55.099,
    "spk": "C",
    "line": 15
   },
   {
    "word": "anne?",
-   "start": 56.258,
-   "end": 56.738,
+   "start": 55.157,
+   "end": 55.668,
    "spk": "C",
    "line": 15
   },
   {
    "word": "Ben",
-   "start": 57.359,
-   "end": 57.599,
+   "start": 56.499,
+   "end": 56.697,
    "spk": "AF",
    "line": 16
   },
   {
    "word": "sana,",
-   "start": 57.599,
-   "end": 58.159,
+   "start": 56.778,
+   "end": 57.196,
    "spk": "AF",
    "line": 16
   },
   {
    "word": "benim",
-   "start": 58.159,
-   "end": 58.479,
+   "start": 57.289,
+   "end": 57.544,
    "spk": "AF",
    "line": 16
   },
   {
    "word": "sesimi",
-   "start": 58.479,
-   "end": 58.919,
+   "start": 57.614,
+   "end": 57.974,
    "spk": "AF",
    "line": 16
   },
   {
    "word": "duyarsan,",
-   "start": 58.919,
-   "end": 59.799,
+   "start": 58.009,
+   "end": 58.775,
    "spk": "AF",
    "line": 16
   },
   {
    "word": "sakın",
-   "start": 59.799,
-   "end": 60.159,
+   "start": 58.868,
+   "end": 59.239,
    "spk": "AF",
    "line": 16
   },
   {
    "word": "cevap",
-   "start": 60.159,
-   "end": 60.519,
+   "start": 59.274,
+   "end": 59.553,
    "spk": "AF",
    "line": 16
   },
   {
    "word": "verme",
-   "start": 60.519,
-   "end": 60.879,
+   "start": 59.646,
+   "end": 59.971,
    "spk": "AF",
    "line": 16
   },
   {
    "word": "dedim.",
-   "start": 60.879,
-   "end": 61.319,
+   "start": 60.017,
+   "end": 60.377,
    "spk": "AF",
    "line": 16
   },
   {
    "word": "Anne…",
-   "start": 64.949,
-   "end": 65.669,
+   "start": 64.162,
+   "end": 64.766,
    "spk": "KC",
    "line": 17
   },
   {
    "word": "Kapıyı",
-   "start": 65.669,
-   "end": 66.029,
+   "start": 64.905,
+   "end": 65.311,
    "spk": "KC",
    "line": 17
   },
   {
    "word": "açabilir",
-   "start": 66.029,
-   "end": 66.509,
+   "start": 65.334,
+   "end": 65.868,
    "spk": "KC",
    "line": 17
   },
   {
    "word": "miyim?",
-   "start": 66.509,
-   "end": 66.869,
+   "start": 65.95,
+   "end": 66.275,
    "spk": "KC",
    "line": 17
   }
  ],
  "marks": {
-  "knock1": 23.267,
-  "knock2": 40.581,
-  "shadow": 61.399,
-  "black": 67.042
+  "knock1": 22.078,
+  "knock2": 38.459,
+  "shadow": 60.577,
+  "black": 66.605
  },
- "end": 70.392
+ "end": 69.955
 }
