@@ -15,6 +15,11 @@
 # allowed; pip install ema-lightning; the model comes from huggingface.co). It reads the whole line and returns
 # each word's time itself. Other characters are made from that one voice:
 #   { "engine": "ema", "speed": 1.0, "seed": 7, "formant": .8, "pitch": .56, "fx": "..." }
+# A voice with "engine": "elevenlabs" uses the ElevenLabs API (the key is sent in the xi-api-key header; set
+# ELEVENLABS_API_KEY, or let a proxy inject it). It reads the whole line; word times come from its character timestamps.
+# The free plan does NOT allow commercial use.
+#   { "engine": "elevenlabs", "voice_id": "JBFqnCBsd6RMkjVDRZzb", "model": "eleven_multilingual_v2",
+#     "stability": .45, "similarity": .8, "style": .3, "speed": 1.0, "formant": 1.0, "pitch": 1.0, "fx": "..." }
 #   formant = how far the voice's timbre (and pitch with it) moves; pitch = the total pitch ratio (rubberband moves
 #   the rest with the timbre kept). formant .8 / pitch .56 gives a deep narrator, 1.2 / 1.32 a child.
 # Two diphones the Turkish MBROLA voices lack (& and L/) are swapped for E and l, or they come out as short silences.
@@ -79,6 +84,41 @@ def ema_line(text, V, k):
     end = max(b for _, _, b in wl); x = x[:int((end + .12) * SR)]
     return x, wl
 
+def eleven_line(text, V, k):
+    """(audio at SR, [[word, start, end], ...]) for one line read by ElevenLabs, with its character timestamps."""
+    import os, base64, urllib.request
+    body = {'text': text, 'model_id': V.get('model', 'eleven_multilingual_v2'),
+            'voice_settings': {'stability': V.get('stability', .45), 'similarity_boost': V.get('similarity', .8),
+                               'style': V.get('style', .3), 'use_speaker_boost': True, 'speed': V.get('speed', 1.0)}}
+    if V.get('seed') is not None: body['seed'] = V['seed']
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{V['voice_id']}/with-timestamps?output_format=mp3_44100_128",
+                                 data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'xi-api-key': os.environ.get('ELEVENLABS_API_KEY', 'proxy-injected')})
+    d = json.load(urllib.request.urlopen(req, timeout=120))
+    raw = tmp / f'el{k}.mp3'; raw.write_bytes(base64.b64decode(d['audio_base64']))
+    a = d.get('normalized_alignment') or d['alignment']
+    words_t, cur, st = [], '', None
+    for ch, cs, ce in zip(a['characters'], a['character_start_times_seconds'], a['character_end_times_seconds']):
+        if ch.isspace():
+            if cur: words_t.append((cur, st, last)); cur = ''
+            continue
+        if not cur: st = cs
+        cur += ch; last = ce
+    if cur: words_t.append((cur, st, last))
+    f, r = V.get('formant', 1.0), V.get('pitch', 1.0)
+    chain = [f'aresample={SR}']
+    if f != 1.0: chain += [f'asetrate={int(SR * f)}', f'aresample={SR}', f'atempo={1 / f:.4f}']
+    if abs(r / f - 1) > 1e-3: chain += [f'rubberband=pitch={r / f:.4f}:formant=preserved']
+    proc = tmp / f'elp{k}.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', ','.join(chain), str(proc)], check=True)
+    x = load(proc)
+    tw = text.split()
+    if len(words_t) == len(tw): wl = [[w, s0, e0] for w, (_, s0, e0) in zip(tw, words_t)]
+    else:
+        d_ = len(x) / SR; n = sum(len(w) for w in tw); acc = 0; wl = []
+        for w in tw: wl.append([w, acc, acc + d_ * len(w) / n]); acc += d_ * len(w) / n
+    end = max(b for _, _, b in wl); x = x[:int((end + .15) * SR)]
+    return x, wl
+
 def synth(clause, punct, V, k):
     if V.get('engine') == 'xtts':
         raw = xtts(clause, punct, V, k)
@@ -129,8 +169,8 @@ for li, L in enumerate(spec['lines']):
     if L.get('mark'): marks[L['mark']] = round(t + .05, 3)
     track.append(np.zeros(int(gap * SR))); t += gap
     line_start = t
-    if V.get('engine') == 'ema':
-        xl, wl = ema_line(L['text'], V, k); k += 1
+    if V.get('engine') in ('ema', 'elevenlabs'):
+        xl, wl = (ema_line if V['engine'] == 'ema' else eleven_line)(L['text'], V, k); k += 1
         n0 = len(xl); xl = effect(xl, V, f'L{li}'); xl = xl[:n0 + int(.35 * SR)]
         track.append(xl)
         for w, a, b in wl: words.append({'word': w, 'start': round(line_start + a, 3), 'end': round(line_start + b, 3), 'spk': L['spk'], 'line': li})
