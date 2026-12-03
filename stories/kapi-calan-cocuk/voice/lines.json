@@ -1,31 +1,152 @@
 {
  "voices": {
-  "N":  { "v": "mb-tr1", "s": 124, "p": 36, "fx": "equalizer=f=180:t=q:w=1:g=2,aecho=0.8:0.5:45:0.12" },
-  "A":  { "v": "mb-tr2", "s": 120, "p": 52, "fx": "aecho=0.8:0.45:35:0.1" },
-  "AF": { "v": "mb-tr2", "s": 104, "p": 44, "a": 95, "fx": "highpass=f=160,aecho=0.8:0.4:30:0.1" },
-  "C":  { "v": "mb-tr2", "s": 138, "p": 80, "pitch": 1.22, "fx": "aecho=0.8:0.45:35:0.1" },
-  "K":  { "v": "mb-tr2", "s": 102, "p": 48, "pitch": 0.96, "double": [0.78, 0.35], "fx": "lowpass=f=1500,highpass=f=120,aecho=0.8:0.75:70|130:0.35|0.22" },
-  "KC": { "v": "mb-tr2", "s": 108, "p": 78, "pitch": 1.18, "double": [0.7, 0.45], "fx": "lowpass=f=1600,highpass=f=120,aecho=0.8:0.75:70|130:0.35|0.22" }
+  "N": {
+   "engine": "ema",
+   "speed": 0.84,
+   "seed": 3,
+   "formant": 0.8,
+   "pitch": 0.55,
+   "fx": "equalizer=f=160:t=q:w=1:g=2,aecho=0.8:0.5:45:0.12"
+  },
+  "A": {
+   "engine": "ema",
+   "speed": 0.95,
+   "seed": 7,
+   "fx": "aecho=0.8:0.45:35:0.1"
+  },
+  "AF": {
+   "engine": "ema",
+   "speed": 0.84,
+   "seed": 11,
+   "fx": "highpass=f=160,volume=0.75,aecho=0.8:0.4:30:0.1"
+  },
+  "C": {
+   "engine": "ema",
+   "speed": 1.0,
+   "seed": 5,
+   "formant": 1.2,
+   "pitch": 1.32,
+   "fx": "aecho=0.8:0.45:35:0.1"
+  },
+  "K": {
+   "engine": "ema",
+   "speed": 0.84,
+   "seed": 13,
+   "formant": 0.97,
+   "pitch": 0.93,
+   "double": [
+    0.78,
+    0.35
+   ],
+   "fx": "lowpass=f=1500,highpass=f=120,aecho=0.8:0.75:70|130:0.35|0.22"
+  },
+  "KC": {
+   "engine": "ema",
+   "speed": 0.9,
+   "seed": 17,
+   "formant": 1.2,
+   "pitch": 1.28,
+   "double": [
+    0.7,
+    0.45
+   ],
+   "fx": "lowpass=f=1500,highpass=f=120,aecho=0.8:0.75:70|130:0.35|0.22"
+  }
  },
  "lines": [
-  { "spk": "N",  "gap": 0.25, "text": "Küçük çocuk, annesiyle birlikte eski bir evde yaşıyordu." },
-  { "spk": "N",  "gap": 0.35, "text": "Ancak annesinin ona her gece söylediği, çok önemli bir kural vardı." },
-  { "spk": "A",  "gap": 0.7,  "text": "Oğlum, gece saat üçte kapı çalarsa, sakın açma." },
-  { "spk": "C",  "gap": 0.45, "text": "Neden anne?" },
-  { "spk": "A",  "gap": 0.55, "text": "Sadece söz ver." },
-  { "spk": "N",  "gap": 1.3,  "text": "O gece, saat tam üçte, çocuk yatağında uyandı." },
-  { "spk": "N",  "gap": 0.3,  "text": "Ev zifiri karanlıktı." },
-  { "spk": "N",  "gap": 3.0,  "mark": "knock1", "text": "Çocuk korkuyla yataktan kalktı." },
-  { "spk": "K",  "gap": 0.9,  "text": "Oğlum, kapıyı aç. Ben geldim." },
-  { "spk": "N",  "gap": 0.8,  "text": "Çocuk arkasına döndü." },
-  { "spk": "N",  "gap": 0.25, "text": "Annesi, kendi yatağında uyuyordu." },
-  { "spk": "N",  "gap": 0.4,  "text": "Peki kapıdaki kimdi?" },
-  { "spk": "K",  "gap": 2.6,  "mark": "knock2", "text": "Oğlum, ne olur kapıyı aç. Dışarıda çok üşüyorum." },
-  { "spk": "N",  "gap": 0.7,  "text": "Çocuk yavaşça annesinin yanına gitti ve onu uyandırdı." },
-  { "spk": "AF", "gap": 1.1,  "text": "Ben sana, kapıyı açma demedim…" },
-  { "spk": "C",  "gap": 0.5,  "text": "Ama anne?" },
-  { "spk": "AF", "gap": 0.45, "text": "Ben sana, benim sesimi duyarsan, sakın cevap verme dedim." },
-  { "spk": "KC", "gap": 3.2,  "mark": "shadow", "text": "Anne… Kapıyı açabilir miyim?" }
+  {
+   "spk": "N",
+   "gap": 0.25,
+   "text": "Küçük çocuk, annesiyle birlikte eski bir evde yaşıyordu."
+  },
+  {
+   "spk": "N",
+   "gap": 0.35,
+   "text": "Ancak annesinin ona her gece söylediği, çok önemli bir kural vardı."
+  },
+  {
+   "spk": "A",
+   "gap": 0.7,
+   "text": "Oğlum, gece saat üçte kapı çalarsa, sakın açma."
+  },
+  {
+   "spk": "C",
+   "gap": 0.45,
+   "text": "Neden anne?"
+  },
+  {
+   "spk": "A",
+   "gap": 0.55,
+   "text": "Sadece söz ver."
+  },
+  {
+   "spk": "N",
+   "gap": 1.7,
+   "text": "O gece, saat tam üçte, çocuk yatağında uyandı."
+  },
+  {
+   "spk": "N",
+   "gap": 0.5,
+   "text": "Ev zifiri karanlıktı."
+  },
+  {
+   "spk": "N",
+   "gap": 3.0,
+   "mark": "knock1",
+   "text": "Çocuk korkuyla yataktan kalktı."
+  },
+  {
+   "spk": "K",
+   "gap": 2.0,
+   "text": "Oğlum, kapıyı aç. Ben geldim."
+  },
+  {
+   "spk": "N",
+   "gap": 1.0,
+   "text": "Çocuk arkasına döndü."
+  },
+  {
+   "spk": "N",
+   "gap": 0.4,
+   "text": "Annesi, kendi yatağında uyuyordu."
+  },
+  {
+   "spk": "N",
+   "gap": 0.6,
+   "text": "Peki kapıdaki kimdi?"
+  },
+  {
+   "spk": "K",
+   "gap": 2.6,
+   "mark": "knock2",
+   "text": "Oğlum, ne olur kapıyı aç. Dışarıda çok üşüyorum."
+  },
+  {
+   "spk": "N",
+   "gap": 0.9,
+   "text": "Çocuk yavaşça annesinin yanına gitti ve onu uyandırdı."
+  },
+  {
+   "spk": "AF",
+   "gap": 1.7,
+   "text": "Ben sana, kapıyı açma demedim…"
+  },
+  {
+   "spk": "C",
+   "gap": 0.6,
+   "text": "Ama anne?"
+  },
+  {
+   "spk": "AF",
+   "gap": 0.6,
+   "text": "Ben sana, benim sesimi duyarsan, sakın cevap verme dedim."
+  },
+  {
+   "spk": "KC",
+   "gap": 3.6,
+   "mark": "shadow",
+   "text": "Anne… Kapıyı açabilir miyim?"
+  }
  ],
  "tail": 3.4,
  "tail_mark": "black"

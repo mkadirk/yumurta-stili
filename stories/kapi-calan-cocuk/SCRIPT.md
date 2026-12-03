@@ -1,6 +1,6 @@
 # Her Gece Kapısı Çalan Çocuk: metin, sesler, sahneler
 
-Kurgu bir korku hikâyesi; doğrulanacak bir olgu yok. 1080×1920, 30 fps, 80,9 sn.
+Kurgu bir korku hikâyesi; doğrulanacak bir olgu yok. 1080×1920, 30 fps, 70,4 sn.
 
 ## Metin ve konuşmacılar (`voice/lines.json`)
 
@@ -33,16 +33,29 @@ Altyazı renkleri: anlatıcı beyaz, anne krem, çocuk açık mavi, kapının ar
 
 ## Seslendirme
 
-`tools/seslendir.py` ile, ağ ya da GPU kullanmadan, espeak-ng ve MBROLA'nın Türkçe sesleriyle üretildi. Kelime saatleri sentezin kendisinden geliyor; Whisper gerekmiyor.
+`tools/seslendir.py` ile [EMA Lightning](https://huggingface.co/canberkkkkkk/ema-lightning) kullanılarak üretildi. EMA Lightning Türkçe bir TTS modeli, Apache-2.0 lisanslı (ticari kullanım ve YouTube geliri serbest), GPU'suz da çalışıyor. Her kelimenin zamanını kendisi veriyor, bu yüzden Whisper gerekmiyor.
 
-- Anlatıcı: `mb-tr1` (erkek), oda yankısı.
-- Anne: `mb-tr2` (kadın). Fısıltı satırları daha yavaş, daha alçak.
-- Çocuk: `mb-tr2`, perdesi 1,22 kat yükseltilmiş.
-- Kapının arkasındaki ses: aynı sesler, kapı arkasından gelir gibi boğuk (alçak geçiren filtre), yankılı ve altında alçak tonlu ikinci bir kopya.
+Modelde tek bir kadın sesi var. Karakterler bu sesten ffmpeg ile türetiliyor:
 
-Kurulum: `sudo apt install espeak-ng mbrola mbrola-tr1 mbrola-tr2`. İki eksik difon (`&`, `L/`) araç tarafından `E` ve `l` ile değiştiriliyor.
+| Konuşan | Ayar |
+|---|---|
+| Anlatıcı | `formant .8`, `pitch .55` (derin, olgun bir ses), yavaş (`speed .84`), oda yankısı |
+| Anne | Sesin kendisi |
+| Anne (fısıltı) | Daha yavaş ve alçak |
+| Çocuk | `formant 1.2`, `pitch 1.32` |
+| Kapının arkasındaki ses | Annenin ya da çocuğun sesi; boğuk (alçak geçiren filtre), yankılı, altında alçak tonlu ikinci bir kopya |
 
-**Not:** MBROLA sesleri robotik. Daha doğal bir ses için kendi kaydınızı ya da bir TTS çıktısını `voice/voice.wav` olarak koyun. Sonra `kelime_saat.py` ve `zarf.py` ile kelime saatlerini ve dudak zarfını yeniden çıkarın. Bu durumda kelimelere `spk` / `line` alanlarını ve `marks` saatlerini (knock1, knock2, shadow, black) elle eklemeniz gerekir. Bunun yerine `lines.json` içindeki boşlukları sesinize uydurup `seslendir.py` çıktısının sadece saatlerini kullanabilirsiniz.
+`formant`, sesin tınısını ve perdesini birlikte kaydırır (`asetrate`). `pitch` toplam perde oranıdır; kalanını `rubberband` tınıyı koruyarak kaydırır.
+
+Kurulum:
+
+```bash
+pip install ema-lightning
+```
+
+Model huggingface.co'dan indirilir. Ağ kısıtlıysa `huggingface.co`, `us.aws.cdn.hf.co` ve `cas-server.xethub.hf.co` adreslerine izin verin; gerekirse `HF_HUB_DISABLE_XET=1` ayarlayın.
+
+`seslendir.py` hâlâ çevrimdışı MBROLA'yı (`"v": "mb-tr1"`) ve XTTS-v2'yi (`"engine": "xtts"`) de destekliyor. Uyarı: XTTS-v2'nin lisansı (CPML) ticari kullanıma izin vermiyor.
 
 ## Setler ve ışık
 
@@ -65,7 +78,7 @@ Kararmadan sonra müzik kesiliyor, yalnızca üç vuruş kalıyor.
 ## Üretim
 
 ```bash
-python tools/seslendir.py stories/kapi-calan-cocuk/voice/lines.json stories/kapi-calan-cocuk/voice/voice.wav stories/kapi-calan-cocuk/voice/words.json
+HF_HUB_DISABLE_XET=1 python tools/seslendir.py stories/kapi-calan-cocuk/voice/lines.json stories/kapi-calan-cocuk/voice/voice.wav stories/kapi-calan-cocuk/voice/words.json
 python tools/zarf.py stories/kapi-calan-cocuk/voice/voice.wav stories/kapi-calan-cocuk/voice/env.json
 cd engine
 node faces.mjs kapi-calan-cocuk --zoom

@@ -8,6 +8,15 @@
 # Each clause (split at , . ? ! …) is synthesized on its own and joined with short pauses, so the word times are exact at
 # every clause edge; inside a clause the words share its length by their phoneme counts.
 # Needs: apt install espeak-ng mbrola mbrola-tr1 mbrola-tr2 ; ffmpeg ; numpy.
+# A voice with "engine": "xtts" uses Coqui XTTS-v2 instead (natural, multilingual; pip install coqui-tts; the model,
+# about 2 GB, comes from huggingface.co; its licence, the CPML, does NOT allow commercial use):
+#   { "engine": "xtts", "speaker": "Ana Florence", "speed": 1.0, "temperature": .65, "pitch": 1.0, "fx": "..." }
+# A voice with "engine": "ema" uses EMA Lightning (Turkish only, one female voice, Apache-2.0: commercial use is
+# allowed; pip install ema-lightning; the model comes from huggingface.co). It reads the whole line and returns
+# each word's time itself. Other characters are made from that one voice:
+#   { "engine": "ema", "speed": 1.0, "seed": 7, "formant": .8, "pitch": .56, "fx": "..." }
+#   formant = how far the voice's timbre (and pitch with it) moves; pitch = the total pitch ratio (rubberband moves
+#   the rest with the timbre kept). formant .8 / pitch .56 gives a deep narrator, 1.2 / 1.32 a child.
 # Two diphones the Turkish MBROLA voices lack (& and L/) are swapped for E and l, or they come out as short silences.
 import sys, json, re, subprocess, tempfile, pathlib
 import numpy as np
@@ -33,7 +42,52 @@ def trim(x, th=.012):
     if not len(idx): return x[:0]
     return x[max(0, idx[0] - 120): idx[-1] + 480]
 
+_xtts = None
+def xtts(clause, punct, V, k):
+    global _xtts
+    if _xtts is None:
+        import os, torch; os.environ.setdefault('COQUI_TOS_AGREED', '1'); torch.manual_seed(7)
+        from TTS.api import TTS
+        _xtts = TTS('tts_models/multilingual/multi-dataset/xtts_v2')
+    raw = tmp / f'c{k}.wav'
+    text = clause + (punct if punct and punct[0] in '?!' else '.')
+    _xtts.tts_to_file(text=text, speaker=V['speaker'], language='tr', file_path=str(raw), split_sentences=False,
+                      speed=V.get('speed', 1.0), temperature=V.get('temperature', .65))
+    return raw
+
+_ema = None
+def ema_line(text, V, k):
+    """(audio at SR, [[word, start, end], ...]) for one whole line read by EMA Lightning."""
+    global _ema
+    if _ema is None:
+        from ema_lightning import EMA
+        _ema = EMA()
+    sp = _ema.say(text, speed=V.get('speed', 1.0), seed=V.get('seed', 7), sample_rate=SR)
+    raw = tmp / f'm{k}.wav'; save(raw, sp.audio)
+    f, r = V.get('formant', 1.0), V.get('pitch', 1.0)
+    chain = [f'aresample={SR}']
+    if f != 1.0: chain += [f'asetrate={int(SR * f)}', f'aresample={SR}', f'atempo={1 / f:.4f}']    # timbre and pitch together
+    if abs(r / f - 1) > 1e-3: chain += [f'rubberband=pitch={r / f:.4f}:formant=preserved']          # the rest of the pitch, timbre kept
+    proc = tmp / f'mp{k}.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', ','.join(chain), str(proc)], check=True)
+    x = load(proc)                                             # the length is kept, so EMA's word times still hold
+    tw = text.split(); ew = sp.words
+    if len(ew) == len(tw): wl = [[w, e.start, e.end] for w, e in zip(tw, ew)]
+    else:                                                      # normalization split or joined a word: share by letters
+        d = len(x) / SR; n = sum(len(w) for w in tw); acc = 0; wl = []
+        for w in tw: wl.append([w, acc, acc + d * len(w) / n]); acc += d * len(w) / n
+    end = max(b for _, _, b in wl); x = x[:int((end + .12) * SR)]
+    return x, wl
+
 def synth(clause, punct, V, k):
+    if V.get('engine') == 'xtts':
+        raw = xtts(clause, punct, V, k)
+        r = V.get('pitch', 1.0)
+        chain = [f'aresample={SR}']
+        if r != 1.0: chain += [f'asetrate={int(SR * r)}', f'aresample={SR}', f'atempo={1 / r:.4f}']
+        proc = tmp / f'p{k}.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', ','.join(chain), str(proc)], check=True)
+        return trim(load(proc), .02), ' '.join(clause.split())       # words share the clause by their letters
     ph = phonemes(clause, V['v'])
     raw = tmp / f'c{k}.wav'
     subprocess.run(['espeak-ng', '-v', V['v'], '-s', str(V.get('s', 130)), '-p', str(V.get('p', 50)), '-a', str(V.get('a', 120)),
@@ -75,6 +129,13 @@ for li, L in enumerate(spec['lines']):
     if L.get('mark'): marks[L['mark']] = round(t + .05, 3)
     track.append(np.zeros(int(gap * SR))); t += gap
     line_start = t
+    if V.get('engine') == 'ema':
+        xl, wl = ema_line(L['text'], V, k); k += 1
+        n0 = len(xl); xl = effect(xl, V, f'L{li}'); xl = xl[:n0 + int(.35 * SR)]
+        track.append(xl)
+        for w, a, b in wl: words.append({'word': w, 'start': round(line_start + a, 3), 'end': round(line_start + b, 3), 'spk': L['spk'], 'line': li})
+        t = line_start + len(xl) / SR
+        continue
     parts = re.findall(r'([^,.?!…:;]+)([,.?!…:;]*)', L['text'])
     seg = []
     for clause, punct in parts:
