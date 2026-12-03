@@ -140,6 +140,32 @@ function hat(g, kind, w, h, look, lit) {
     g.strokeStyle = PLUM; puff(); g.stroke();
     g.fillStyle = '#f6f3ee'; g.beginPath(); g.roundRect(-w * .33, o - h * .56, w * .66, h * .24, 10); g.fill(); g.stroke();
     g.strokeStyle = '#8f86a6'; g.lineWidth = 3.6; for (const x of [-.16, 0, .16]) { g.beginPath(); g.moveTo(w * x, o - h * .52); g.lineTo(w * x, o - h * .36); g.stroke(); }
+  } else if (kind === 'topuz' || kind === 'tutam') {  // hair instead of a hat: a cap of hair with a hairline, and a bun (topuz) or a tuft (tutam)
+    const col = look.hatColor || '#4a3030', bun = kind === 'topuz';
+    const hl = bun ? -.36 : -.34, side = bun ? .02 : -.12;         // hairline at the centre and at the temples (× head h); brows stay below it
+    if (bun) {                                                        // the bun sits behind the crown: drawn first
+      g.fillStyle = shade(col, 1.05); g.beginPath(); g.ellipse(-lit * w * .05, -h * .6, w * .2, h * .17, 0, 0, 6.29); g.fill(); g.stroke();
+      g.strokeStyle = shade(col, .62); g.lineWidth = 4; g.beginPath(); g.arc(-lit * w * .05, -h * .6, w * .11, 3.6, 5.6); g.stroke();
+      g.strokeStyle = PLUM; g.lineWidth = OUT - 1;
+    }
+    const cap = () => {
+      g.beginPath(); g.moveTo(-w * .53, h * side);
+      g.bezierCurveTo(-w * .58, -h * .48, -w * .3, -h * .58, 0, -h * .575);
+      g.bezierCurveTo(w * .3, -h * .58, w * .58, -h * .48, w * .53, h * side);
+      g.bezierCurveTo(w * .4, -h * .22, w * .2, h * (hl + .02), w * (bun ? 0 : .08), h * hl);
+      g.bezierCurveTo(-w * .2, h * (hl + .04), -w * .4, -h * .2, -w * .53, h * side);
+      g.closePath();
+    };
+    shaded(g, cap, { cx: 0, cy: -h * .35, w: w * 1.06, h: h * .5 }, shade(col, 1.15), shade(col, .68), { lit, blur: 12, push: .14, lift: .12 });
+    g.save(); cap(); g.clip(); g.strokeStyle = shade(col, .6); g.lineWidth = 3.5;              // a few combed strands
+    for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(s * w * .02, -h * (.56 - k * .02)); g.quadraticCurveTo(s * w * (.28 + k * .06), -h * (.5 - k * .04), s * w * (.42 + k * .04), -h * (.12 + k * .06)); g.stroke(); }
+    g.restore();
+    g.strokeStyle = PLUM; g.lineWidth = OUT - 1; cap(); g.stroke();
+    if (!bun) {                                                       // a child's unruly tuft on the crown
+      g.fillStyle = shade(col, 1.1);
+      g.beginPath(); g.moveTo(-w * .1, -h * .54); g.quadraticCurveTo(-w * .14, -h * .72, -w * .02, -h * .76); g.quadraticCurveTo(-w * .02, -h * .64, w * .03, -h * .6);
+      g.quadraticCurveTo(w * .1, -h * .74, w * .2, -h * .7); g.quadraticCurveTo(w * .12, -h * .62, w * .12, -h * .55); g.closePath(); g.fill(); g.stroke();
+    }
   }
 }
 
